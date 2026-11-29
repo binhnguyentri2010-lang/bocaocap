@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0a12">
+<title>FaceLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Bố cục: một cột kiểu "phiếu kết quả sinh trắc học" — khung quét, vòng điểm, thang rank, thước đo từng chỉ số */
+  :root {
+    color-scheme:dark;
+    --bg:#0b0a12; --surface:#14121f; --surface-2:#1c1930; --line:#2c2742;
+    --text:#f3f1fa; --dim:#9b94b3; --acc:#b06cff; --acc-2:#ff5fa2;
+    --good:#3ddc97; --mid:#f5c451; --bad:#ff6b6b;
+    --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+    --f-body:"Manrope", -apple-system, system-ui, sans-serif;
+    --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--text); font:15px/1.5 var(--f-body);
+    background:radial-gradient(120% 60% at 50% -10%, #2a1748 0%, transparent 60%), var(--bg);
+    background-color:var(--bg); min-height:100vh;
+    padding-block:20px 40px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+  .brand { display:flex; align-items:center; gap:10px; font:800 22px/1 var(--f-display); letter-spacing:-.5px; }
+  .brand svg { width:30px; height:30px; }
+  .lede { color:var(--dim); margin:-8px 0 0; }
+  .lede b { color:var(--text); font-weight:600; }
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+  .steps div { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px; font-size:12.5px; color:var(--dim); line-height:1.35; }
+  .steps b { display:block; font:700 11px var(--f-mono); color:var(--acc); margin-bottom:4px; letter-spacing:1px; }
+
+  .frame { position:relative; border-radius:22px; overflow:hidden; background:var(--surface); border:1px solid var(--line); aspect-ratio:4/5; max-width:100%; display:grid; place-items:center; }
+  .frame canvas { width:100%; height:100%; object-fit:contain; display:block; }
+  .frame .empty { text-align:center; color:var(--dim); padding:24px; display:grid; gap:10px; justify-items:center; font-size:13px; }
+  .frame .empty svg { width:120px; height:150px; opacity:.8; }
+  .corner { position:absolute; width:26px; height:26px; border:2px solid var(--acc); pointer-events:none; }
+  .corner.tl { top:12px; left:12px; border-right:0; border-bottom:0; border-top-left-radius:8px; }
+  .corner.tr { top:12px; right:12px; border-left:0; border-bottom:0; border-top-right-radius:8px; }
+  .corner.bl { bottom:12px; left:12px; border-right:0; border-top:0; border-bottom-left-radius:8px; }
+  .corner.br { bottom:12px; right:12px; border-left:0; border-top:0; border-bottom-right-radius:8px; }
+  .frame::after { content:""; position:absolute; left:0; right:0; height:70px; top:-70px; pointer-events:none; opacity:0;
+    background:linear-gradient(180deg, transparent, #b06cff40 70%, var(--acc) 98%, transparent); }
+  .frame.scanning::after { opacity:1; animation:scan 1.6s linear infinite; }
+  .frame.done::after { opacity:1; animation:scan 1.4s ease-in-out 2 forwards; }
+  @keyframes scan { from { top:-70px; } to { top:100%; } }
+  .tag { position:absolute; left:14px; bottom:14px; font:500 11px var(--f-mono); background:#0b0a12cc; color:var(--text); padding:5px 8px; border-radius:6px; }
+
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:17px; border:0; border-radius:16px; cursor:pointer;
+    background:linear-gradient(100deg, var(--acc), var(--acc-2)); color:#fff; font:700 16px var(--f-body); box-shadow:0 10px 30px -10px #b06cffaa; transition:transform .15s; }
+  .btn:active { transform:scale(.98); }
+  .btn:focus-within { outline:2px solid var(--text); outline-offset:3px; }
+  .btn[aria-disabled=true] { opacity:.45; pointer-events:none; filter:grayscale(.5); }
+  input[type=file] { position:absolute; opacity:0; width:1px; height:1px; }
+  .status { color:var(--dim); text-align:center; font:500 12.5px var(--f-mono); min-height:1.4em; margin-top:-8px; }
+
+  .notes { display:grid; gap:6px; }
+  .note { font-size:13px; padding:9px 12px; border-radius:10px; background:#f5c45114; border:1px solid #f5c45140; color:#f8e2a8; }
+  .note.info { background:#b06cff14; border-color:#b06cff40; color:#dcc6ff; }
+
+  .result { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:20px; display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; }
+  .gauge { --p:0; width:112px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; position:relative;
+    background:conic-gradient(var(--acc) 0, var(--acc-2) calc(var(--p) * 1%), var(--line) 0); }
+  .gauge::before { content:""; position:absolute; inset:9px; border-radius:50%; background:var(--surface); }
+  .gauge div { position:relative; text-align:center; line-height:1; }
+  .gauge b { font:800 30px var(--f-display); font-variant-numeric:tabular-nums; }
+  .gauge small { display:block; color:var(--dim); font:500 11px var(--f-mono); margin-top:4px; }
+  .tier-name { font:800 clamp(30px, 9vw, 44px)/1 var(--f-display); letter-spacing:-1px; margin:0;
+    background:linear-gradient(100deg, #fff, var(--acc) 60%, var(--acc-2)); -webkit-background-clip:text; background-clip:text; color:transparent; overflow-wrap:anywhere; }
+  .tier-desc { color:var(--dim); margin:6px 0 10px; font-size:13.5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font:600 11.5px var(--f-mono); padding:5px 9px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--text); white-space:nowrap; }
+  .chip.hot { border-color:var(--acc); color:#e7d6ff; }
+
+  .ladder { display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; }
+  .ladder .seg { height:10px; border-radius:4px; background:var(--surface-2); border:1px solid var(--line); }
+  .ladder .seg.on { background:linear-gradient(90deg, var(--acc), var(--acc-2)); border-color:transparent; box-shadow:0 0 14px #b06cff88; }
+  .ladder .seg.below { background:#b06cff33; border-color:transparent; }
+  .ladder span { font:600 10px var(--f-mono); color:var(--dim); text-align:center; overflow-wrap:anywhere; }
+  .ladder span.on { color:var(--text); }
+  .ladder em { font-style:normal; display:block; opacity:.7; font-weight:500; }
+
+  h2 { font:800 15px var(--f-display); letter-spacing:.3px; margin:10px 0 -6px; text-transform:uppercase; color:var(--dim); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
+  @media (max-width:520px) { .grid .m:last-child:nth-child(odd) { grid-column:1 / -1; } }
+  .m { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:13px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .m-top { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; }
+  .m small { color:var(--dim); text-transform:uppercase; font:600 10.5px var(--f-mono); letter-spacing:.6px; }
+  .pill { font:700 11px var(--f-mono); padding:2px 7px; border-radius:999px; color:var(--bg); background:var(--c); flex:none; }
+  .v { font:700 22px var(--f-mono); font-variant-numeric:tabular-nums; }
+  .pm { font-size:12px; color:var(--dim); font-weight:500; margin-left:4px; }
+  .track { position:relative; height:8px; border-radius:4px; background:var(--surface-2); margin:4px 0 2px; }
+  .track .band { position:absolute; top:0; bottom:0; border-radius:4px; background:#3ddc9740; border:1px solid #3ddc9799; }
+  .track .dot { position:absolute; top:50%; width:13px; height:13px; border-radius:50%; background:var(--c); border:2px solid var(--bg); transform:translate(-50%, -50%); box-shadow:0 0 10px var(--c); }
+  .i { color:var(--dim); font:500 11px var(--f-mono); }
+
+  .tips { display:grid; gap:10px; }
+  .tip { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 15px; display:grid; gap:6px; }
+  .tip-head { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:700; }
+  .tip p { margin:0; color:#d8d3e6; font-size:14px; }
+  .tip .surg { color:#ffc2dc; font-size:13px; background:#ff5fa214; border-radius:10px; padding:8px 10px; }
+
+  footer { color:var(--dim); font-size:12px; line-height:1.55; border-top:1px solid var(--line); padding-top:14px; margin-top:6px; }
+  [hidden] { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { .frame::after { animation:none !important; opacity:0 !important; } .btn { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#b06cff" stroke-width="1.6" aria-hidden="true"><ellipse cx="16" cy="15" rx="9" ry="11.5"/><path d="M11 13l3 1M21 13l-3 1M16 13v6l-2 1M13 23h6M7 15h18M16 3.5v23"/><circle cx="11" cy="13" r="1" fill="#ff5fa2"/><circle cx="21" cy="13" r="1" fill="#ff5fa2"/></svg>
+    FaceLab
+  </div>
+  <p class="lede">Đo tỉ lệ khuôn mặt bằng AI, chấm điểm và xếp rank. <b>Ảnh xử lý ngay trên máy</b>, không gửi đi đâu.</p>
+  <div class="steps">
+    <div><b>01</b>Chọn 3–5 ảnh chụp thẳng mặt</div>
+    <div><b>02</b>AI dò 478 điểm mốc trên mặt</div>
+    <div><b>03</b>Nhận rank, số đo và gợi ý</div>
+  </div>
+
+  <div class="frame" id="frame">
+    <canvas id="cv" hidden></canvas>
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 120 150" fill="none" stroke="#9b94b3" stroke-width="1" stroke-dasharray="3 4" aria-hidden="true"><ellipse cx="60" cy="72" rx="42" ry="58"/><path d="M38 60q10-6 18 0M64 60q8-6 18 0M60 62v28l-7 4M48 110q12 8 24 0M18 72h84M60 14v116"/></svg>
+      Ảnh của bạn sẽ hiện ở đây, kèm lưới 478 điểm
+    </div>
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <span class="tag" id="tag" hidden></span>
+  </div>
+
+  <label class="btn" id="pick" aria-disabled="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    Chọn 3–5 ảnh chính diện
+    <input type="file" id="file" accept="image/*" multiple>
+  </label>
+  <div class="status" id="status">Đang tải mô hình AI…</div>
+
+  <section id="out" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="notes" id="warn"></div>
+    <div class="result">
+      <div class="gauge" id="gauge"><div><b id="score"></b><small>/ 10</small></div></div>
+      <div style="min-width:0">
+        <p class="tier-name" id="tier"></p>
+        <p class="tier-desc" id="tierdesc"></p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="ladder" id="ladder"></div>
+    <h2>Số đo</h2>
+    <div class="grid" id="metrics"></div>
+    <h2>Gợi ý cải thiện</h2>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <footer>
+    Ngưỡng “lý tưởng” là giá trị tham khảo hay được nhắc trong cộng đồng thẩm mỹ/looksmax, không phải chuẩn y khoa thống nhất.
+    Số đo từ ảnh điện thoại bị ảnh hưởng bởi góc chụp, ống kính, ánh sáng, chỉ để tham khảo.
+    “Top %” là ước lượng cho vui, giả định điểm phân bố chuẩn quanh 5/10, không dựa trên dữ liệu dân số thật.
+    Góc hàm thật (gonial angle) cần ảnh nghiêng nên chưa đo. Mọi can thiệp thẩm mỹ cần bác sĩ có chứng chỉ tư vấn.
+  </footer>
+</main>
+
+<script type="module">
+import { FaceLandmarker, FilesetResolver, DrawingUtils } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const $ = id => document.getElementById(id);
+const fileset = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+let landmarker;
+try {
+  landmarker = await FaceLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" },
+    runningMode: "IMAGE", numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true,
+  });
+} catch {
+  landmarker = await FaceLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", delegate: "CPU" },
+    runningMode: "IMAGE", numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true,
+  });
+}
+$("pick").setAttribute("aria-disabled", "false");
+$("status").textContent = "Sẵn sàng · đứng xa ~1m, zoom 2x, nhìn thẳng, không cười, bỏ kính";
+
+// [key, tên, đơn vị, lo, hi, tol (độ lệch ngoài ngưỡng thì về 0 điểm), số lẻ]
+const METRICS = [
+  ["sym",    "Độ cân xứng",        "%", 0,    1.5,  5,    1],
+  ["fwhr",   "FWHR (rộng/cao)",    "",  1.8,  2.1,  0.5,  2],
+  ["thirds", "1/3 giữa : 1/3 dưới","",  0.9,  1.1,  0.35, 2],
+  ["tilt",   "Canthal tilt",       "°", 4,    8,    8,    1],
+  ["eyes",   "Khoảng mắt / mắt",   "",  0.9,  1.1,  0.35, 2],
+  ["nose",   "Mũi / khoảng mắt",   "",  0.9,  1.1,  0.4,  2],
+  ["mouth",  "Miệng / mũi",        "",  1.5,  1.65, 0.5,  2],
+  ["chin",   "Cằm / môi trên",     "",  1.8,  2.2,  0.8,  2],
+  ["jaw",    "Hàm / gò má",        "",  0.85, 0.95, 0.25, 2],
+];
+
+const TIPS = {
+  sym: { low: null, high: ["Mặt lệch rõ", "Một phần là do ảnh: chụp lại thật thẳng, ánh sáng đều. Hầu hết khuôn mặt đều lệch nhẹ. Nhai đều hai bên, ngủ không đè một bên mặt.", "Hay được nhắc: filler cân chỉnh, botox cơ cắn một bên nếu cơ hàm lệch."] },
+  fwhr: { low: ["Mặt hơi dài / hẹp", "Giảm mỡ cơ thể làm lộ gò má; kiểu tóc có độ phồng hai bên, tránh tóc dựng quá cao.", "Hay được nhắc: filler hoặc độn gò má."],
+          high: ["Mặt rộng / ngắn", "Tóc có chiều cao phía trên giúp mặt trông cân hơn.", null] },
+  thirds: { low: ["1/3 dưới dài hơn 1/3 giữa", "Râu ngắn gọn ở cằm/hai bên có thể làm phần dưới trông cân hơn.", "Hay được nhắc: trượt cằm thu ngắn (genioplasty) — phẫu thuật xương, cần khám kỹ."],
+            high: ["1/3 giữa dài hơn 1/3 dưới", "Để râu quai nón nhẹ làm phần dưới trông đầy hơn.", "Hay được nhắc: filler/độn cằm tăng chiều dài cằm."] },
+  tilt: { low: ["Đuôi mắt cụp / ngang", "Không có bài tập nào được chứng minh làm thay đổi góc mắt. Ngủ đủ, giảm bọng mắt, tỉa lông mày gọn giúp mắt trông sắc hơn.", "Hay được nhắc: canthoplasty — rủi ro đáng kể, kết quả không đảm bảo."],
+          high: ["Đuôi mắt xếch nhiều", "Thường không cần chỉnh.", null] },
+  eyes: { low: ["Mắt hơi gần nhau", "Tỉa phần lông mày giữa trán rộng ra một chút.", null],
+          high: ["Mắt hơi xa nhau", "Lông mày đậm, gần nhau hơn một chút giúp cân bằng.", null] },
+  nose: { low: null, high: ["Mũi rộng so với khoảng mắt", "Ảnh chụp gần bằng camera trước làm mũi to ra — chụp xa hơn và zoom 2x để đo chuẩn hơn.", "Hay được nhắc: thu gọn cánh mũi (alarplasty), nâng mũi."] },
+  mouth: { low: ["Miệng hẹp so với mũi", "Giữ môi ẩm, không mím môi khi chụp.", null],
+           high: ["Miệng rộng so với mũi", "Thường không cần chỉnh.", null] },
+  chin: { low: ["Cằm ngắn / yếu", "Giảm mỡ dưới cằm và giữ tư thế đầu-cổ thẳng làm đường hàm rõ hơn. Mewing chưa có bằng chứng khoa học vững ở người trưởng thành. Râu cằm giúp cằm trông dài hơn.", "Hay được nhắc: filler cằm, độn cằm (chin implant), trượt cằm (genioplasty)."],
+          high: ["Cằm dài", "Thường không cần chỉnh; tránh để râu dài ở cằm.", "Hay được nhắc: trượt cằm thu ngắn."] },
+  jaw: { low: ["Hàm hẹp so với gò má", "Giảm mỡ cơ thể là cách hiệu quả nhất để lộ đường hàm. Tập cơ cắn (kẹo cao su cứng) — hiệu quả chưa rõ, có thể gây đau khớp hàm.", "Hay được nhắc: filler góc hàm, độn góc hàm."],
+         high: ["Hàm rất rộng", "Thường được xem là nam tính.", "Hay được nhắc: botox cơ cắn để thon gọn."] },
+};
+
+const TIERS = [[8.5, "Chad"], [7.5, "Chadlite"], [6.5, "HTN"], [5, "MTN"], [3.5, "LTN"], [-1, "Sub-5"]];
+const TIER_DESC = { Chad: "rất gần ngưỡng lý tưởng", Chadlite: "trên trung bình rõ", HTN: "high-tier normie", MTN: "mid-tier normie", LTN: "low-tier normie", "Sub-5": "lệch nhiều so với ngưỡng" };
+
+function measure(lm, w, h) {
+  const P = lm.map(p => ({ x: p.x * w, y: p.y * h }));
+  const roll = Math.atan2(P[362].y - P[133].y, P[362].x - P[133].x);
+  const c = Math.cos(-roll), s = Math.sin(-roll);
+  const R = P.map(p => ({ x: p.x * c - p.y * s, y: p.x * s + p.y * c }));
+  const d = (a, b) => Math.hypot(R[a].x - R[b].x, R[a].y - R[b].y);
+  const faceW = d(234, 454);
+
+  const mid = (R[168].x + R[2].x + R[152].x) / 3;
+  const pairs = [[33,263],[133,362],[159,386],[145,374],[61,291],[64,294],[234,454],[172,397],[105,334],[58,288]];
+  const sym = pairs.reduce((t, [a, b]) => t + Math.hypot(R[a].x - (2 * mid - R[b].x), R[a].y - R[b].y), 0) / pairs.length / faceW * 100;
+
+  // mắt phải (bên trái ảnh): trong 133, ngoài 33; mắt trái: trong 362, ngoài 263. y hướng xuống.
+  const tiltOf = (inn, out) => Math.atan2(R[inn].y - R[out].y, Math.abs(R[out].x - R[inn].x)) * 180 / Math.PI;
+  const tilt = (tiltOf(133, 33) + tiltOf(362, 263)) / 2;
+
+  const eyeW = (d(33, 133) + d(362, 263)) / 2;
+  const inter = d(133, 362);
+  const noseW = d(64, 294);
+  return {
+    faceFrac: faceW / w,
+    values: {
+      sym,
+      fwhr: faceW / Math.abs(R[0].y - R[9].y),
+      thirds: Math.abs(R[2].y - R[9].y) / Math.abs(R[152].y - R[2].y),
+      tilt,
+      eyes: inter / eyeW,
+      nose: noseW / inter,
+      mouth: d(61, 291) / noseW,
+      chin: Math.abs(R[152].y - R[13].y) / Math.abs(R[13].y - R[2].y),
+      jaw: d(172, 397) / faceW,
+    },
+  };
+}
+
+function score(values) {
+  const rows = METRICS.map(([key, name, unit, lo, hi, tol, dp]) => {
+    const v = values[key];
+    const off = v < lo ? lo - v : v > hi ? v - hi : 0;
+    return { key, name, unit, lo, hi, dp, v, side: v < lo ? "low" : v > hi ? "high" : null, s: Math.max(0, 10 * (1 - off / tol)) };
+  });
+  const total = rows.reduce((t, r) => t + r.s, 0) / rows.length;
+  return { rows, total, tier: TIERS.find(([min]) => total >= min)[1] };
+}
+
+// ponytail: Top % giả định điểm phân bố chuẩn (TB 5, ĐLC 1.5) — chưa hiệu chỉnh bằng dữ liệu thật
+const phi = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), e = 1 - t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-z * z / 2); return 0.5 * (1 + Math.sign(z) * e); };
+const topPct = s => { const p = Math.min(99.9, Math.max(0.1, (1 - phi((s - 5) / 1.5)) * 100)); return p < 10 ? p.toFixed(1) : Math.round(p); };
+const color = s => s >= 7.5 ? "var(--good)" : s >= 5 ? "var(--mid)" : "var(--bad)";
+const esc = t => String(t).replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
+
+// Góc đầu (độ) từ ma trận 4x4 column-major của MediaPipe
+function pose(m) {
+  const d = m.data, deg = 180 / Math.PI;
+  return { pitch: Math.atan2(d[6], d[10]) * deg, yaw: Math.asin(-Math.max(-1, Math.min(1, d[2]))) * deg, roll: Math.atan2(d[1], d[0]) * deg };
+}
+
+async function analyze(f, n) {
+  const shot = { n, issues: [] };
+  let bmp;
+  try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" }); }
+  catch { shot.issues.push("không đọc được ảnh"); return shot; }
+  const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+  const res = landmarker.detect(cv);
+  const lm = res.faceLandmarks[0];
+  if (!lm) { shot.issues.push("không thấy khuôn mặt"); return shot; }
+  Object.assign(shot, { cv, lm }, measure(lm, cv.width, cv.height), pose(res.facialTransformationMatrixes[0]));
+  const bs = Object.fromEntries(res.faceBlendshapes[0].categories.map(c => [c.categoryName, c.score]));
+  // ponytail: ngưỡng ước lượng tay, chỉnh nếu báo nhầm nhiều
+  if (Math.abs(shot.yaw) > 10) shot.issues.push(`quay ngang ${Math.abs(shot.yaw).toFixed(0)}°`);
+  if (Math.abs(shot.pitch) > 15) shot.issues.push(`cúi/ngửa ${Math.abs(shot.pitch).toFixed(0)}°`);
+  if (Math.max(bs.mouthSmileLeft, bs.mouthSmileRight) > 0.3) shot.issues.push("đang cười");
+  if (bs.jawOpen > 0.15) shot.issues.push("đang há miệng");
+  if (Math.max(bs.eyeBlinkLeft, bs.eyeBlinkRight) > 0.5) shot.issues.push("nhắm/nheo mắt");
+  if (shot.faceFrac > 0.6) shot.issues.push("có thể chụp quá gần (ống kính làm méo mũi, mặt)");
+  return shot;
+}
+
+$("file").addEventListener("change", async e => {
+  const files = [...e.target.files];
+  e.target.value = "";
+  if (!files.length) return;
+  $("status").textContent = `Đang quét ${files.length} ảnh…`;
+  $("frame").className = "frame scanning";
+  const shots = [];
+  for (const [i, f] of files.entries()) shots.push(await analyze(f, i + 1));
+
+  const ok = shots.filter(s => s.lm && !s.issues.length);
+  const used = ok.length ? ok : shots.filter(s => s.lm);
+  const notes = shots.filter(s => s.issues.length).map(s => `Ảnh ${s.n}: ${!s.lm ? "bỏ qua" : ok.length ? "không dùng" : "kém chuẩn"} — ${s.issues.join(", ")}`);
+  if (!used.length) { $("frame").className = "frame"; $("out").hidden = true; $("status").textContent = notes.join(" · ") + ". Chụp thẳng, rõ mặt, đủ sáng nhé."; return; }
+
+  const keys = METRICS.map(m => m[0]);
+  const mean = Object.fromEntries(keys.map(k => [k, used.reduce((t, s) => t + s.values[k], 0) / used.length]));
+  const spread = Object.fromEntries(keys.map(k => { const v = used.map(s => s.values[k]); return [k, (Math.max(...v) - Math.min(...v)) / 2]; }));
+  const totals = used.map(s => score(s.values).total);
+  const totalSpread = (Math.max(...totals) - Math.min(...totals)) / 2;
+  const { rows, total, tier } = score(mean);
+
+  const best = [...used].sort((a, b) => Math.abs(a.yaw) + Math.abs(a.pitch) - Math.abs(b.yaw) - Math.abs(b.pitch))[0];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  $("cv").hidden = false; $("empty").hidden = true;
+  cv.width = best.cv.width; cv.height = best.cv.height;
+  ctx.drawImage(best.cv, 0, 0);
+  const du = new DrawingUtils(ctx);
+  du.drawConnectors(best.lm, FaceLandmarker.FACE_LANDMARKS_TESSELATION, { color: "#ffffff40", lineWidth: Math.max(0.5, cv.width / 1200) });
+  du.drawConnectors(best.lm, FaceLandmarker.FACE_LANDMARKS_FACE_OVAL, { color: "#b06cff", lineWidth: Math.max(1.5, cv.width / 400) });
+
+  if (!ok.length) notes.unshift("Không ảnh nào đạt chuẩn, kết quả kém tin cậy. Nên chụp lại.");
+  if (used.length > 1 && totalSpread > 0.5) notes.unshift(`Điểm giữa các ảnh chênh ±${totalSpread.toFixed(1)}. Đừng tin con số lẻ, chụp thêm trong cùng điều kiện.`);
+  const info = used.length === 1 ? `<div class="note info">Mẹo: chọn 3–5 ảnh cùng lúc để lấy trung bình, kết quả ổn định hơn.</div>` : "";
+  $("warn").innerHTML = notes.map(t => `<div class="note">${esc(t)}</div>`).join("") + info;
+  $("tag").hidden = false;
+  $("tag").textContent = `478 điểm · ảnh ${best.n} · lệch ${Math.abs(best.yaw).toFixed(0)}°`;
+  $("frame").className = "frame done";
+
+  $("gauge").style.setProperty("--p", (total * 10).toFixed(1));
+  $("score").textContent = total.toFixed(1);
+  $("tier").textContent = tier;
+  $("tierdesc").textContent = TIER_DESC[tier];
+  $("chips").innerHTML = [`<span class="chip hot">Top ~${topPct(total)}%</span>`,
+    used.length > 1 ? `<span class="chip">±${totalSpread.toFixed(1)} điểm</span>` : "",
+    `<span class="chip">TB ${used.length}/${shots.length} ảnh</span>`].join("");
+  const asc = [...TIERS].reverse(), mine = asc.findIndex(([, n]) => n === tier);
+  $("ladder").innerHTML = asc.map((_, i) => `<div class="seg${i === mine ? " on" : i < mine ? " below" : ""}"></div>`).join("")
+    + asc.map(([min, name], i) => `<span class="${i === mine ? "on" : ""}">${name}<em>${min < 0 ? "<3.5" : "≥" + min}</em></span>`).join("");
+
+  $("metrics").innerHTML = rows.map(r => {
+    const [, , , lo, hi, tol] = METRICS.find(m => m[0] === r.key);
+    const min = lo === 0 ? 0 : lo - tol, max = hi + tol, at = v => Math.min(100, Math.max(0, (v - min) / (max - min) * 100));
+    return `<div class="m" style="--c:${color(r.s)}">
+      <div class="m-top"><small>${r.name}</small><span class="pill">${r.s.toFixed(1)}</span></div>
+      <div class="v">${r.v.toFixed(r.dp)}${r.unit}${used.length > 1 ? `<span class="pm">±${spread[r.key].toFixed(r.dp)}</span>` : ""}</div>
+      <div class="track"><i class="band" style="left:${at(lo)}%;width:${at(hi) - at(lo)}%"></i><i class="dot" style="left:${at(r.v)}%"></i></div>
+      <div class="i">lý tưởng ${r.lo}–${r.hi}${r.unit}</div>
+    </div>`; }).join("");
+  const tips = rows.filter(r => r.side && r.s < 7.5 && TIPS[r.key][r.side]).sort((a, b) => a.s - b.s)
+    .map(r => { const [t, p, sg] = TIPS[r.key][r.side];
+      return `<div class="tip" style="--c:${color(r.s)}"><div class="tip-head">${esc(t)}<span class="pill">${r.s.toFixed(1)}</span></div><p>${esc(p)}</p>${sg ? `<p class="surg">Can thiệp hay được nhắc: ${esc(sg.replace(/^Hay được nhắc: /, ""))}</p>` : ""}</div>`; });
+  $("tips").innerHTML = tips.join("") || `<div class="tip">Các số đo đều khá gần ngưỡng tham khảo.</div>`;
+  $("out").hidden = false;
+  $("status").textContent = "";
+  $("frame").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+</script>
+</body>
+</html>
