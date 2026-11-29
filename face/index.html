@@ -46,8 +46,8 @@
   <h1>FaceLab</h1>
   <p class="sub">Phân tích tỉ lệ khuôn mặt bằng AI — ảnh xử lý ngay trên máy, không gửi đi đâu.</p>
 
-  <label class="btn" id="pick" aria-disabled="true">📷 Chụp / chọn ảnh chính diện
-    <input type="file" id="file" accept="image/*">
+  <label class="btn" id="pick" aria-disabled="true">📷 Chọn 3–5 ảnh chính diện
+    <input type="file" id="file" accept="image/*" multiple>
   </label>
   <div class="status" id="status">Đang tải mô hình AI (~4 MB)…</div>
 
@@ -64,7 +64,7 @@
 
   <footer>
     Ngưỡng “lý tưởng” là giá trị tham khảo hay được nhắc trong cộng đồng thẩm mỹ/looksmax, không phải chuẩn y khoa thống nhất.
-    Số đo từ 1 ảnh điện thoại bị ảnh hưởng bởi góc chụp, ống kính, ánh sáng — chỉ để tham khảo.
+    Số đo từ ảnh điện thoại bị ảnh hưởng bởi góc chụp, ống kính, ánh sáng — chỉ để tham khảo.
     “Top %” là ước lượng cho vui, giả định điểm phân bố chuẩn quanh 5/10, không dựa trên dữ liệu dân số thật.
     Góc hàm thật (gonial angle) cần ảnh nghiêng nên chưa đo. Mọi can thiệp thẩm mỹ cần bác sĩ có chứng chỉ tư vấn.
   </footer>
@@ -79,16 +79,16 @@ let landmarker;
 try {
   landmarker = await FaceLandmarker.createFromOptions(fileset, {
     baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task" },
-    runningMode: "IMAGE", numFaces: 1,
+    runningMode: "IMAGE", numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true,
   });
 } catch {
   landmarker = await FaceLandmarker.createFromOptions(fileset, {
     baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task", delegate: "CPU" },
-    runningMode: "IMAGE", numFaces: 1,
+    runningMode: "IMAGE", numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true,
   });
 }
 $("pick").setAttribute("aria-disabled", "false");
-$("status").textContent = "Sẵn sàng. Chụp thẳng mặt, đủ sáng, không cười, không đeo kính.";
+$("status").textContent = "Sẵn sàng. Chọn nhiều ảnh cùng lúc để lấy trung bình: đứng xa ~1m, zoom 2x, nhìn thẳng, không cười, không đeo kính.";
 
 // [key, tên, đơn vị, lo, hi, tol (độ lệch ngoài ngưỡng thì về 0 điểm), số lẻ]
 const METRICS = [
@@ -144,10 +144,8 @@ function measure(lm, w, h) {
   const eyeW = (d(33, 133) + d(362, 263)) / 2;
   const inter = d(133, 362);
   const noseW = d(64, 294);
-  const yaw = d(1, 234) / d(1, 454);
-
   return {
-    yaw,
+    faceFrac: faceW / w,
     values: {
       sym,
       fwhr: faceW / Math.abs(R[0].y - R[9].y),
@@ -178,38 +176,74 @@ const topPct = s => { const p = Math.min(99.9, Math.max(0.1, (1 - phi((s - 5) / 
 const color = s => s >= 7.5 ? "var(--good)" : s >= 5 ? "var(--mid)" : "var(--bad)";
 const esc = t => String(t).replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]));
 
-$("file").addEventListener("change", async e => {
-  const f = e.target.files[0];
-  e.target.value = "";
-  if (!f) return;
-  $("status").textContent = "Đang phân tích…";
+// Góc đầu (độ) từ ma trận 4x4 column-major của MediaPipe
+function pose(m) {
+  const d = m.data, deg = 180 / Math.PI;
+  return { pitch: Math.atan2(d[6], d[10]) * deg, yaw: Math.asin(-Math.max(-1, Math.min(1, d[2]))) * deg, roll: Math.atan2(d[1], d[0]) * deg };
+}
+
+async function analyze(f, n) {
+  const shot = { n, issues: [] };
   let bmp;
   try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" }); }
-  catch { $("status").textContent = "Không đọc được ảnh này. Thử ảnh JPG/PNG khác."; return; }
+  catch { shot.issues.push("không đọc được ảnh"); return shot; }
   const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
-  const cv = $("cv"), ctx = cv.getContext("2d");
+  const cv = document.createElement("canvas");
   cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
-  ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
-
+  cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
   const res = landmarker.detect(cv);
   const lm = res.faceLandmarks[0];
-  if (!lm) { $("out").hidden = true; $("status").textContent = "Không thấy khuôn mặt. Chụp thẳng, rõ mặt, đủ sáng nhé."; return; }
+  if (!lm) { shot.issues.push("không thấy khuôn mặt"); return shot; }
+  Object.assign(shot, { cv, lm }, measure(lm, cv.width, cv.height), pose(res.facialTransformationMatrixes[0]));
+  const bs = Object.fromEntries(res.faceBlendshapes[0].categories.map(c => [c.categoryName, c.score]));
+  // ponytail: ngưỡng ước lượng tay, chỉnh nếu báo nhầm nhiều
+  if (Math.abs(shot.yaw) > 10) shot.issues.push(`quay ngang ${Math.abs(shot.yaw).toFixed(0)}°`);
+  if (Math.abs(shot.pitch) > 15) shot.issues.push(`cúi/ngửa ${Math.abs(shot.pitch).toFixed(0)}°`);
+  if (Math.max(bs.mouthSmileLeft, bs.mouthSmileRight) > 0.3) shot.issues.push("đang cười");
+  if (bs.jawOpen > 0.15) shot.issues.push("đang há miệng");
+  if (Math.max(bs.eyeBlinkLeft, bs.eyeBlinkRight) > 0.5) shot.issues.push("nhắm/nheo mắt");
+  if (shot.faceFrac > 0.6) shot.issues.push("có thể chụp quá gần (ống kính làm méo mũi, mặt)");
+  return shot;
+}
 
-  const { values, yaw } = measure(lm, cv.width, cv.height);
-  const { rows, total, tier } = score(values);
+$("file").addEventListener("change", async e => {
+  const files = [...e.target.files];
+  e.target.value = "";
+  if (!files.length) return;
+  $("status").textContent = `Đang phân tích ${files.length} ảnh…`;
+  const shots = [];
+  for (const [i, f] of files.entries()) shots.push(await analyze(f, i + 1));
 
+  const ok = shots.filter(s => s.lm && !s.issues.length);
+  const used = ok.length ? ok : shots.filter(s => s.lm);
+  const notes = shots.filter(s => s.issues.length).map(s => `Ảnh ${s.n}: ${!s.lm ? "bỏ qua" : ok.length ? "không dùng" : "kém chuẩn"} — ${s.issues.join(", ")}`);
+  if (!used.length) { $("out").hidden = true; $("status").textContent = notes.join(" · ") + ". Chụp thẳng, rõ mặt, đủ sáng nhé."; return; }
+
+  const keys = METRICS.map(m => m[0]);
+  const mean = Object.fromEntries(keys.map(k => [k, used.reduce((t, s) => t + s.values[k], 0) / used.length]));
+  const spread = Object.fromEntries(keys.map(k => { const v = used.map(s => s.values[k]); return [k, (Math.max(...v) - Math.min(...v)) / 2]; }));
+  const totals = used.map(s => score(s.values).total);
+  const totalSpread = (Math.max(...totals) - Math.min(...totals)) / 2;
+  const { rows, total, tier } = score(mean);
+
+  const best = [...used].sort((a, b) => Math.abs(a.yaw) + Math.abs(a.pitch) - Math.abs(b.yaw) - Math.abs(b.pitch))[0];
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  cv.width = best.cv.width; cv.height = best.cv.height;
+  ctx.drawImage(best.cv, 0, 0);
   const du = new DrawingUtils(ctx);
-  du.drawConnectors(lm, FaceLandmarker.FACE_LANDMARKS_TESSELATION, { color: "#ffffff55", lineWidth: Math.max(0.5, cv.width / 1200) });
-  du.drawConnectors(lm, FaceLandmarker.FACE_LANDMARKS_FACE_OVAL, { color: "#a855f7", lineWidth: Math.max(1.5, cv.width / 400) });
+  du.drawConnectors(best.lm, FaceLandmarker.FACE_LANDMARKS_TESSELATION, { color: "#ffffff55", lineWidth: Math.max(0.5, cv.width / 1200) });
+  du.drawConnectors(best.lm, FaceLandmarker.FACE_LANDMARKS_FACE_OVAL, { color: "#a855f7", lineWidth: Math.max(1.5, cv.width / 400) });
 
-  $("warn").innerHTML = (yaw < 0.8 || yaw > 1.25)
-    ? `<div class="warn">⚠️ Mặt đang quay nghiêng — số đo kém chính xác. Chụp lại thẳng mặt để có kết quả tốt hơn.</div>` : "";
+  if (!ok.length) notes.unshift("⚠️ Không ảnh nào đạt chuẩn — kết quả kém tin cậy, nên chụp lại.");
+  if (used.length > 1 && totalSpread > 0.5) notes.unshift(`⚠️ Điểm giữa các ảnh chênh ±${totalSpread.toFixed(1)} — đừng tin con số lẻ, chụp thêm trong cùng điều kiện.`);
+  if (used.length === 1) notes.push("💡 Chọn 3–5 ảnh cùng lúc để lấy trung bình, kết quả ổn định hơn.");
+  $("warn").innerHTML = notes.length ? `<div class="warn">${notes.map(esc).join("<br>")}</div>` : "";
   $("tier").textContent = tier;
-  $("score").textContent = `${total.toFixed(1)} / 10 · Top ~${topPct(total)}% · ${TIER_DESC[tier]}`;
+  $("score").textContent = `${total.toFixed(1)}${used.length > 1 ? ` ±${totalSpread.toFixed(1)}` : ""} / 10 · Top ~${topPct(total)}% · ${TIER_DESC[tier]} · TB ${used.length}/${shots.length} ảnh`;
   $("ladder").innerHTML = TIERS.map(([min, name], i) => `<div class="rung${name === tier ? " me" : ""}"><span>${name === tier ? "▶ " : ""}${name}</span><span>${min < 0 ? `< ${TIERS[i - 1][0]}` : `≥ ${min}`}</span></div>`).join("");
   $("metrics").innerHTML = rows.map(r => `
     <div class="m"><small>${r.name}</small>
-      <div class="v">${r.v.toFixed(r.dp)}${r.unit}</div>
+      <div class="v">${r.v.toFixed(r.dp)}${r.unit}${used.length > 1 ? `<span class="i"> ±${spread[r.key].toFixed(r.dp)}</span>` : ""}</div>
       <div class="i">Lý tưởng ${r.lo}–${r.hi}${r.unit} · ${r.s.toFixed(1)}/10</div>
       <div class="bar"><i style="width:${r.s * 10}%;background:${color(r.s)}"></i></div>
     </div>`).join("");
