@@ -55,3 +55,7 @@ src/rain.js     mưa rơi + gợn nước trên đường
 src/audio.js    âm thanh mưa/sấm bằng Web Audio
 src/utils.js    hàm tiện ích
 ```
+
+## FaceLab (`face/`)
+
+App phân tích tỉ lệ khuôn mặt từ ảnh, chạy hoàn toàn trên trình duyệt bằng [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) — ảnh không rời khỏi máy. Mở `https://<tên-github>.github.io/bocaocap/face/` sau khi bật GitHub Pages. Ngưỡng "lý tưởng" chỉ là giá trị tham khảo, không phải chuẩn y khoa.
