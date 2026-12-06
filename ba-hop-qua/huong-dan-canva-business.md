@@ -25,6 +25,15 @@
 3. **Đồng hồ đếm ngược:** theo Trợ giúp Canva, nút **Hẹn giờ (Timer)** ở chân trình soạn thảo chỉ chạy lúc trình chiếu, **không** có trong file video xuất ra. Muốn có số đếm chạy trong video thì thêm một thành phần đếm ngược dạng video. ⚠️ Mình chưa kiểm chứng trong thư viện Canva. Bạn thử tìm "countdown 30" trong Thành phần.
 4. **Xuất video:** ⚠️ chưa kiểm chứng: Chia sẻ → Tải xuống → chọn MP4.
 
+## Giọng AI của Canva (thay cho giọng HoaiMy)
+Theo Trợ giúp Canva, gói Business có **tạo giọng đọc AI từ văn bản**. Tính năng này tính vào hạn mức AI hằng tháng.
+1. Trong thiết kế: **Thành phần (Elements)** → **Âm thanh (Audio)** → **Tạo (Generate)** → dán từng câu trong `kich-ban-long-tieng.md`, ghi rõ muốn giọng nữ → tạo → thêm vào trang.
+2. Hoặc dùng trang [Text-to-speech của Canva](https://www.canva.com/features/text-to-speech/) → nhập lời → chọn giọng (nếu có) → **Generate AI Voice** → nghe thử → **Open in editor**.
+
+Canva ghi rõ: giọng đọc chỉ hỗ trợ một số ngôn ngữ, **không chắc có sẵn tiếng Việt kèm giọng nữ**. Bạn nghe thử cách phát âm trước khi dùng.
+
+Kết nối Canva của Claude không gọi được tính năng tạo giọng này. Nó chỉ tạo được **video AI có giọng đọc**, mỗi clip tối đa 15 giây với model dùng được trên gói hiện tại. Mình đã thử một clip mở đầu.
+
 ## Gợi ý dùng thêm gói Business
 - **Bộ thương hiệu (Brand Kit):** lưu phông và màu hồng, xanh mint, tím của bộ này để làm các trò chơi sau cho đồng bộ.
 - **Đổi cỡ / Magic Switch:** tạo bản dọc 9:16 để gửi Zalo phụ huynh hoặc đăng Reels.
