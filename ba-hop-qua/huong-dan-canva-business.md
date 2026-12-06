@@ -2,10 +2,10 @@
 
 ## Đã làm sẵn trong tài khoản Canva của bạn
 - Thiết kế **"Ba hộp quà bí mật"**, dạng bản trình bày 16:9 (1920×1080), 8 trang: tiêu đề → (gợi ý, đáp án) × 3 → trang kết.
-- Ảnh **trống, trống cơm, chai nhựa thật** đã được xóa nền bằng tính năng Xóa nền của Canva. Ảnh đã nằm trong Canva, phần Nội dung tải lên.
+- Ảnh **trống, trống cơm, chai nhựa** là ảnh chụp gốc bằng điện thoại của bạn, đã xóa nền bằng tính năng Xóa nền của Canva. Ảnh có ở trang 3, 5, 7 và trang kết. Ảnh đã nằm trong Canva, phần Nội dung tải lên.
 - 3 trang gợi ý có nhãn "30 giây". Màu hộp quà đồng bộ: 1 hồng, 2 xanh mint, 3 tím.
 
-Ảnh nhạc cụ được cắt từ video cũ nên khá mờ (gốc chỉ 960×540). Nếu có **ảnh chụp gốc bằng điện thoại**, bạn tải lên rồi thay vào: chọn ảnh → Thay thế. Sau đó dùng Xóa nền lại.
+Muốn đổi ảnh khác: chọn ảnh → Thay thế, sau đó dùng Xóa nền lại.
 
 ## Bạn cần làm thêm trong Canva
 1. **Lồng tiếng:** tải 11 file MP3 trong `giong-co-giao-11-cau.zip` lên Canva và đặt vào đúng trang theo bảng dưới. ⚠️ Cách gắn âm thanh vào từng trang mình chưa kiểm chứng trên giao diện hiện tại. Trang Trợ giúp Canva mình tra không nói tới phần này.
