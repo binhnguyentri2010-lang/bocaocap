@@ -1,39 +1,35 @@
-# Làm lại "Ba hộp quà – Đoán nhạc cụ" trên Canva Business
+# Ba hộp quà – Đoán nhạc cụ: bản Canva
 
-> ⚠️ Canva hay đổi tên và vị trí nút. Tên tính năng dưới đây là theo hiểu biết của mình, **chưa kiểm chứng trên giao diện hiện tại** của bạn. Nếu không thấy đúng tên, hãy gõ từ khóa vào ô tìm kiếm của Canva.
+## Đã làm sẵn trong tài khoản Canva của bạn
+- Thiết kế **"Ba hộp quà bí mật"**, dạng bản trình bày 16:9 (1920×1080), 8 trang: tiêu đề → (gợi ý, đáp án) × 3 → trang kết.
+- Ảnh **trống, trống cơm, chai nhựa thật** đã được xóa nền bằng tính năng Xóa nền của Canva. Ảnh đã nằm trong Canva, phần Nội dung tải lên.
+- 3 trang gợi ý có nhãn "30 giây". Màu hộp quà đồng bộ: 1 hồng, 2 xanh mint, 3 tím.
 
-## 1. Khung video
-- Tạo thiết kế **Video 1920×1080**. Video gốc chỉ 960×540 nên bị mờ khi chiếu lên tivi hoặc máy chiếu.
-- Chia trang theo nhịp gốc, mỗi hộp gồm 3 trang:
+Ảnh nhạc cụ được cắt từ video cũ nên khá mờ (gốc chỉ 960×540). Nếu có **ảnh chụp gốc bằng điện thoại**, bạn tải lên rồi thay vào: chọn ảnh → Thay thế. Sau đó dùng Xóa nền lại.
 
-| Trang | Nội dung | Thời lượng gợi ý |
-|---|---|---|
-| 1 | Tiêu đề "Đoán nhạc cụ" + 3 hộp quà | 10–12 giây (vừa lời 01) |
-| 2 | Hộp 1 phóng to + câu gợi ý | 10–12 giây (lời 02) |
-| 3 | Hộp 1 + đồng hồ đếm ngược 30 giây | 30 giây |
-| 4 | Hộp mở + ảnh nhạc cụ | 10 giây (lời 03 + 04) |
-| 5–10 | Lặp lại cho hộp 2 và hộp 3 | |
-| 11 | Cả 3 nhạc cụ + lời chào | 8–10 giây (lời 11) |
+## Bạn cần làm thêm trong Canva
+1. **Lồng tiếng:** tải 11 file MP3 trong `giong-co-giao-11-cau.zip` lên Canva và đặt vào đúng trang theo bảng dưới. ⚠️ Cách gắn âm thanh vào từng trang mình chưa kiểm chứng trên giao diện hiện tại. Trang Trợ giúp Canva mình tra không nói tới phần này.
+2. **Thời lượng từng trang** (đã kiểm chứng với Trợ giúp Canva): chọn trang → **Chỉnh thời gian (Edit timing)** → nhập số giây. Để **tắt** mục "Áp dụng cho tất cả các trang".
 
-Tổng thời lượng khoảng 3 phút.
+| Trang | Nội dung | File giọng | Thời lượng đề xuất |
+|---|---|---|---|
+| 1 | Tiêu đề | 01 (13,5 giây) | 15 giây |
+| 2 | Gợi ý hộp 1 | 02 (14,3 giây) + 30 giây suy nghĩ | 45 giây |
+| 3 | Đáp án: trống | 03 + 04 (≈15 giây) | 16 giây |
+| 4 | Gợi ý hộp 2 | 05 (14,2 giây) + 30 giây | 45 giây |
+| 5 | Đáp án: trống cơm | 06 + 07 (≈16,5 giây) | 18 giây |
+| 6 | Gợi ý hộp 3 | 08 (13 giây) + 30 giây | 44 giây |
+| 7 | Đáp án: chai nhựa | 09 + 10 (≈16,5 giây) | 18 giây |
+| 8 | Kết | 11 (12,9 giây) | 15 giây |
 
-## 2. Tận dụng gói trả phí
-| Việc | Tính năng nên dùng | Ghi chú |
-|---|---|---|
-| Ảnh nhạc cụ đẹp, nổi trên nền | **Xóa nền** (Background Remover) | Dùng **ảnh gốc chụp bằng điện thoại**, không dùng ảnh cắt từ video (mờ). Sau khi xóa nền, thêm bóng đổ nhẹ. |
-| Nền sân khấu mới, cùng phong cách | **Magic Media** (tạo ảnh bằng AI) | Gợi ý câu lệnh: *"cute pastel kindergarten stage, rainbow, flowers, soft light, cartoon style, no text"*. Có thể giữ nền cũ nếu thích. |
-| Hộp quà mở nắp sinh động | Tìm trong **Thành phần (Elements)**: "gift box open", "hộp quà" | Chọn bản hoạt hình (động). Hai trang "đóng hộp → mở hộp" nối nhau bằng chuyển cảnh **Phóng to / Match & Move**. |
-| Đồng hồ đếm ngược | Tìm trong Thành phần: "countdown 30", "timer" (loại video) | Kéo dài đúng 30 giây. Không có bản ưng ý thì tải lên đoạn đếm ngược cắt từ video gốc. |
-| Chữ to, dễ đọc cho bé | **Bộ thương hiệu (Brand Kit)** | Lưu 1 phông tròn có dấu tiếng Việt (gợi ý thử: Baloo 2, Nunito, Quicksand; ⚠️ kiểm tra dấu hiển thị đúng) và 4–5 màu pastel, để làm các video sau nhanh hơn. |
-| Chữ/hình xuất hiện vui mắt | **Hoạt ảnh (Animate)** → Magic Animate hoặc từng thành phần | Hộp quà: nảy/phóng to. Câu gợi ý: hiện dần. Ảnh nhạc cụ: bật lên. Đừng để quá nhiều hiệu ứng cùng lúc. |
-| Nhạc nền + hiệu ứng âm thanh | Thư viện **Âm thanh** (có nhạc Pro) | Nhạc nền vui, để âm lượng 10–20% cho không lấn giọng cô. Thêm "tick tock" ở trang đếm ngược và "ta-da"/"magic" lúc mở hộp. |
-| Lồng tiếng | **Tải lên** các file MP3 lời 01–11, kéo vào đúng trang | Hoặc tự ghi âm bằng tính năng **Quay/ghi âm chính mình** (Record yourself) theo kịch bản. Giọng thật của cô là tự nhiên nhất. |
-| Bản dọc cho Zalo/Facebook Reels/TikTok | **Magic Switch / Đổi cỡ** sang 1080×1920 | Sau đó chỉnh lại vị trí chữ. |
-| Chia sẻ cho đồng nghiệp | Lưu thành **Mẫu thương hiệu (Brand template)** trong nhóm | Lần sau chỉ cần thay ảnh và câu gợi ý. |
+3. **Đồng hồ đếm ngược:** theo Trợ giúp Canva, nút **Hẹn giờ (Timer)** ở chân trình soạn thảo chỉ chạy lúc trình chiếu, **không** có trong file video xuất ra. Muốn có số đếm chạy trong video thì thêm một thành phần đếm ngược dạng video. ⚠️ Mình chưa kiểm chứng trong thư viện Canva. Bạn thử tìm "countdown 30" trong Thành phần.
+4. **Xuất video:** ⚠️ chưa kiểm chứng: Chia sẻ → Tải xuống → chọn MP4.
 
-## 3. Xuất file
-- **Tải xuống → MP4, 1080p.**
-- Xem lại một lượt trên điện thoại: tiếng có rõ không, chữ có dấu đúng không.
+## Gợi ý dùng thêm gói Business
+- **Bộ thương hiệu (Brand Kit):** lưu phông và màu hồng, xanh mint, tím của bộ này để làm các trò chơi sau cho đồng bộ.
+- **Đổi cỡ / Magic Switch:** tạo bản dọc 9:16 để gửi Zalo phụ huynh hoặc đăng Reels.
+- **Mẫu thương hiệu:** lưu thiết kế này làm mẫu để đồng nghiệp chỉ cần thay ảnh và câu gợi ý.
 
-## 4. Kịch bản lời thoại
-Xem `kich-ban-long-tieng.md` cùng thư mục. Hộp 2 và hộp 3 có đánh dấu ⚠️ cần cô xác nhận tên và cách chơi của nhạc cụ.
+> Tên và vị trí nút trong Canva có thể khác theo phiên bản. Mục nào có ⚠️ thì bạn kiểm tra lại trên giao diện.
+
+Kịch bản lời thoại: xem `kich-ban-long-tieng.md`.
