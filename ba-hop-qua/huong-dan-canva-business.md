@@ -1,29 +1,27 @@
-# Ba hộp quà – Đoán nhạc cụ: bản Canva
+# Ba hộp quà – Khám phá nhạc cụ: bản Canva
 
-## Đã làm sẵn trong tài khoản Canva của bạn
-- Thiết kế **"Ba hộp quà bí mật"**, dạng bản trình bày 16:9 (1920×1080), 8 trang: tiêu đề → (gợi ý, đáp án) × 3 → trang kết.
-- Ảnh **trống, trống cơm, chai nhựa** là ảnh chụp gốc bằng điện thoại của bạn, đã xóa nền bằng tính năng Xóa nền của Canva. Ảnh có ở trang 3, 5, 7 và trang kết. Ảnh đã nằm trong Canva, phần Nội dung tải lên.
-- 3 trang gợi ý có nhãn "30 giây". Màu hộp quà đồng bộ: 1 hồng, 2 xanh mint, 3 tím.
+## Đã làm sẵn
+- Thiết kế **"Ba hộp quà bí mật"** trong tài khoản Canva của bạn, dạng bản trình bày 16:9 (1920×1080), 8 trang: tiêu đề "Chọn hộp quà" → (mời nhóm chọn quà, mở quà) × 3 → "Các con giỏi lắm!".
+- Trẻ **chọn quà, không đoán**: trang 2, 4, 6 ghi "Mời bạn đại diện nhóm X lên chọn hộp quà nào!". Không còn gợi ý chữ và đồng hồ 30 giây.
+- Ảnh **trống, trống cơm, chai nước suối** là ảnh chụp gốc bằng điện thoại của bạn, đã xóa nền bằng tính năng Xóa nền của Canva.
+- **Video có giọng cô** (`ba-hop-qua-chon-qua.mp4`, 2 phút 23 giây): ghép từ đúng 8 trang Canva này và giọng HoaiMy. Sau mỗi câu mời nhóm, màn hình dừng 12 giây cho bé đi lên.
 
-Muốn đổi ảnh khác: chọn ảnh → Thay thế, sau đó dùng Xóa nền lại.
+## Khi trình chiếu
+- **Chạy video:** đoạn dừng 12 giây chưa đủ thì cô bấm tạm dừng, bé chọn xong thì chạy tiếp.
+- **Trình chiếu thẳng từ Canva** (cô tự bấm qua trang, không bị gò thời gian): mở thiết kế → Trình bày → bấm sang trang khi bé đã chọn xong. Cách này không có giọng thu sẵn, cô tự nói theo `kich-ban-long-tieng.md`.
 
-## Bạn cần làm thêm trong Canva
-1. **Lồng tiếng:** tải 11 file MP3 trong `giong-co-giao-11-cau.zip` lên Canva và đặt vào đúng trang theo bảng dưới. ⚠️ Cách gắn âm thanh vào từng trang mình chưa kiểm chứng trên giao diện hiện tại. Trang Trợ giúp Canva mình tra không nói tới phần này.
-2. **Thời lượng từng trang** (đã kiểm chứng với Trợ giúp Canva): chọn trang → **Chỉnh thời gian (Edit timing)** → nhập số giây. Để **tắt** mục "Áp dụng cho tất cả các trang".
-
-| Trang | Nội dung | File giọng | Thời lượng đề xuất |
+| Trang | Nội dung | Giọng | Trong video |
 |---|---|---|---|
-| 1 | Tiêu đề | 01 (13,5 giây) | 15 giây |
-| 2 | Gợi ý hộp 1 | 02 (14,3 giây) + 30 giây suy nghĩ | 45 giây |
-| 3 | Đáp án: trống | 03 + 04 (≈15 giây) | 16 giây |
-| 4 | Gợi ý hộp 2 | 05 (14,2 giây) + 30 giây | 45 giây |
-| 5 | Đáp án: trống cơm | 06 + 07 (≈16,5 giây) | 18 giây |
-| 6 | Gợi ý hộp 3 | 08 (13 giây) + 30 giây | 44 giây |
-| 7 | Đáp án: chai nhựa | 09 + 10 (≈16,5 giây) | 18 giây |
-| 8 | Kết | 11 (12,9 giây) | 15 giây |
+| 1 | Chọn hộp quà | 01 | 16,8 giây |
+| 2 | Hộp quà số 1 – mời nhóm 1 | 02 + chờ 12 giây + 03 | 21,3 giây |
+| 3 | Chiếc trống | 04 | 13,1 giây |
+| 4 | Hộp quà số 2 – mời nhóm 2 | 05 + chờ 12 giây + 06 | 21,5 giây |
+| 5 | Trống cơm | 07 | 14,0 giây |
+| 6 | Hộp quà số 3 – mời nhóm 3 | 08 + chờ 12 giây + 09 | 22,2 giây |
+| 7 | Chai nước suối | 10 | 15,8 giây |
+| 8 | Các con giỏi lắm – về nhóm vận động | 11 | 18,4 giây |
 
-3. **Đồng hồ đếm ngược:** theo Trợ giúp Canva, nút **Hẹn giờ (Timer)** ở chân trình soạn thảo chỉ chạy lúc trình chiếu, **không** có trong file video xuất ra. Muốn có số đếm chạy trong video thì thêm một thành phần đếm ngược dạng video. ⚠️ Mình chưa kiểm chứng trong thư viện Canva. Bạn thử tìm "countdown 30" trong Thành phần.
-4. **Xuất video:** ⚠️ chưa kiểm chứng: Chia sẻ → Tải xuống → chọn MP4.
+Sửa chữ hoặc ảnh trên Canva xong thì phải ghép lại video để video khớp bản mới.
 
 ## Giọng AI của Canva (thay cho giọng HoaiMy)
 Theo Trợ giúp Canva, gói Business có **tạo giọng đọc AI từ văn bản**. Tính năng này tính vào hạn mức AI hằng tháng.
@@ -32,13 +30,9 @@ Theo Trợ giúp Canva, gói Business có **tạo giọng đọc AI từ văn b�
 
 Canva ghi rõ: giọng đọc chỉ hỗ trợ một số ngôn ngữ, **không chắc có sẵn tiếng Việt kèm giọng nữ**. Bạn nghe thử cách phát âm trước khi dùng.
 
-Kết nối Canva của Claude không gọi được tính năng tạo giọng này. Nó chỉ tạo được **video AI có giọng đọc**, mỗi clip tối đa 15 giây với model dùng được trên gói hiện tại. Mình đã thử một clip mở đầu.
-
 ## Gợi ý dùng thêm gói Business
 - **Bộ thương hiệu (Brand Kit):** lưu phông và màu hồng, xanh mint, tím của bộ này để làm các trò chơi sau cho đồng bộ.
 - **Đổi cỡ / Magic Switch:** tạo bản dọc 9:16 để gửi Zalo phụ huynh hoặc đăng Reels.
-- **Mẫu thương hiệu:** lưu thiết kế này làm mẫu để đồng nghiệp chỉ cần thay ảnh và câu gợi ý.
+- **Mẫu thương hiệu:** lưu thiết kế này làm mẫu để đồng nghiệp chỉ cần thay ảnh và câu mời.
 
-> Tên và vị trí nút trong Canva có thể khác theo phiên bản. Mục nào có ⚠️ thì bạn kiểm tra lại trên giao diện.
-
-Kịch bản lời thoại: xem `kich-ban-long-tieng.md`.
+> Tên và vị trí nút trong Canva có thể khác theo phiên bản. Bạn kiểm tra lại trên giao diện.

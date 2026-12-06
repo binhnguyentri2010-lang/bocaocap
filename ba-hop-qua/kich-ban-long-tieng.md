@@ -1,29 +1,26 @@
-# Ba hộp quà – Đoán nhạc cụ: kịch bản lồng tiếng giọng cô giáo
+# Ba hộp quà – Khám phá nhạc cụ: kịch bản giọng cô giáo
 
-Video gốc dài 2 phút 25 giây, khung 960×540. Có 3 cảnh, mỗi cảnh 45 giây với cùng một nhịp:
-gợi ý (≈7 giây) → đếm ngược 30 giây → mở hộp, hiện đáp án (≈7 giây).
+Đối tượng: trẻ mầm non. Video dùng để trình chiếu khi có giáo viên dự giờ.
 
-Giọng đề xuất: nữ, ấm, chậm hơn bình thường một chút (tốc độ khoảng −8%), ngắt nghỉ rõ ở dấu chấm than và dấu hỏi.
+Cách chơi: lớp chia 3 nhóm. Trẻ **không đoán** (các con chưa biết chữ) mà **chọn quà**: cô mời đại diện nhóm 1 lên chọn hộp quà số 1, mở hộp ra là trống. Nhóm 2 và nhóm 3 làm tương tự. Cuối giờ các nhóm về chỗ, dùng nhạc cụ của nhóm mình vận động cùng cô.
 
-| # | Thời điểm (video gốc) | Hình trên màn | Lời cô giáo |
+Giọng: HoaiMy (nữ, Microsoft), tốc độ −8%, cao giọng +4Hz.
+
+| # | Trang Canva | Lời cô giáo | Dài |
 |---|---|---|---|
-| 01 | 0:00 – 0:06 | Tiêu đề "Đoán nhạc cụ" + 3 hộp quà | Xin chào các con! Hôm nay cô mang đến ba hộp quà thật xinh xắn. Trong mỗi hộp quà là một nhạc cụ bí mật. Các con hãy lắng nghe gợi ý của cô, rồi cùng đoán nhé! |
-| 02 | 0:07 – 0:14 | Hộp số 1 + gợi ý | Hộp quà số một nè! Có hai chiếc dùi tre để gõ theo nhịp. Các con đoán xem, nhạc cụ gì đang ở trong hộp? Các con có ba mươi giây suy nghĩ. Bắt đầu nào! |
-| – | 0:14 – 0:44 | Đếm ngược 30 → 1 | *(không lời, giữ tiếng tích tắc)* |
-| 03 | 0:44 | Hết giờ | Hết giờ rồi! Cùng mở hộp quà nào! |
-| 04 | 0:45 – 0:52 | Mở hộp: trống xanh + 2 dùi | Đó là chiếc trống! Hai chiếc dùi được làm bằng tre. Mình cầm dùi tre, gõ lên mặt trống theo nhịp: tùng, tùng, tùng! |
-| 05 | 0:52 – 0:59 | Hộp số 2 + gợi ý | Hộp quà số hai đây! Nhạc cụ này có thân tròn màu hồng, có hoa nhiều màu. Các con đoán đó là nhạc cụ gì? Chơi thế nào nhỉ? Ba mươi giây, bắt đầu! |
-| – | 0:59 – 1:29 | Đếm ngược | *(không lời)* |
-| 06 | 1:29 | Hết giờ | Hết giờ rồi! Mình cùng mở hộp quà số hai nhé! |
-| 07 | 1:30 – 1:37 | Mở hộp: trống cơm hồng có hoa | Đó là chiếc trống cơm! Thân trống tròn màu hồng, trang trí những bông hoa nhiều màu thật đẹp. Mình vỗ hai bàn tay vào hai mặt trống để trống kêu nhé! |
-| 08 | 1:37 – 1:44 | Hộp số 3 + gợi ý | Và đây là hộp quà cuối cùng, hộp số ba! Hai chiếc chai nhỏ có thể tạo ra âm thanh. Các con đoán mình sẽ chơi bằng cách nào? Ba mươi giây, bắt đầu! |
-| – | 1:44 – 2:14 | Đếm ngược | *(không lời)* |
-| 09 | 2:14 | Hết giờ | Hết giờ rồi! Mở hộp quà cuối cùng nào! |
-| 10 | 2:15 – 2:22 | Mở hộp: 2 chai nhựa | Đó là hai chiếc chai nhựa! Chỉ từ những chiếc chai nhựa nhỏ, mình đã có một nhạc cụ rồi. Các con lắc nhẹ chai lên, nghe xem âm thanh thế nào nhé! |
-| 11 | 2:22 – 2:25 | Cả 3 nhạc cụ | Hôm nay chúng mình đã biết: trống có dùi làm bằng tre, trống cơm màu hồng, và chai nhựa. Từ những đồ vật quen thuộc, mình làm được nhạc cụ thật vui. Các con giỏi lắm! |
+| 01 | 1 – Chọn hộp quà | Xin chào các con! Hôm nay cô mang đến ba hộp quà thật xinh xắn. Trong mỗi hộp quà là một nhạc cụ bí mật. Lớp mình có ba nhóm, mỗi nhóm sẽ cử một bạn đại diện lên chọn hộp quà nhé! | 14,5 giây |
+| 02 | 2 – Hộp quà số 1 | Đầu tiên, mời bạn đại diện nhóm một lên chọn hộp quà số một nào! | 5,2 giây |
+| – | 2 | *(dừng 12 giây cho bé đi lên)* | |
+| 03 | 2 | Cùng mở hộp quà số một nào! | 3,0 giây |
+| 04 | 3 – Chiếc trống | Đó là chiếc trống! Hai chiếc dùi được làm bằng tre. Mình cầm dùi tre, gõ lên mặt trống theo nhịp: tùng, tùng, tùng! | 10,5 giây |
+| 05 | 4 – Hộp quà số 2 | Bây giờ, mời bạn đại diện nhóm hai lên chọn hộp quà số hai nào! | 5,1 giây |
+| – | 4 | *(dừng 12 giây)* | |
+| 06 | 4 | Mình cùng mở hộp quà số hai nhé! | 3,2 giây |
+| 07 | 5 – Trống cơm | Đó là chiếc trống cơm! Thân trống tròn màu hồng, trang trí những bông hoa nhiều màu thật đẹp. Mình vỗ hai bàn tay vào hai mặt trống để trống kêu nhé! | 11,4 giây |
+| 08 | 6 – Hộp quà số 3 | Và bây giờ, mời bạn đại diện nhóm ba lên chọn hộp quà cuối cùng, hộp số ba nào! | 6,3 giây |
+| – | 6 | *(dừng 12 giây)* | |
+| 09 | 6 | Mở hộp quà cuối cùng nào! | 2,7 giây |
+| 10 | 7 – Chai nước suối | Đó là hai chai nước suối! Chai nước suối làm bằng nhựa. Mình cầm hai chai, vỗ vào nhau là tạo thành nhạc cụ rồi. Các con nghe xem âm thanh thế nào nhé! | 13,2 giây |
+| 11 | 8 – Các con giỏi lắm | Hôm nay chúng mình đã biết ba nhạc cụ: trống có dùi bằng tre, trống cơm, và chai nước suối. Các con giỏi lắm! Bây giờ mình sẽ về nhóm của mình, và mình sẽ dùng nhạc cụ mình vận động với cô nha! | 14,6 giây |
 
-**Đã xác nhận:** hộp 2 là **trống cơm**. Trò chơi tập trung **giới thiệu chất liệu** (dùi tre, chai nhựa), nên lời đáp án chỉ nêu những gì thấy rõ trong ảnh hoặc có trong gợi ý.
-
-Giọng đã tạo: HoaiMy (nữ, Microsoft), tốc độ −8%, cao giọng +4Hz.
-
-Lời 01 và 11 dài hơn đoạn hình gốc. Khi dựng, mình (hoặc cô trên Canva) giữ hình đứng thêm vài giây ở cuối đoạn đó, không cắt bớt lời.
+Câu 11 dùng nguyên ý cô gửi: "Các con giỏi lắm, bây giờ mình sẽ về nhóm của mình và mình sẽ dùng nhạc cụ mình vận động với cô nha".
